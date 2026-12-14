@@ -104,7 +104,11 @@ void MixedFEFPCABase::computeVarianceExplained()
 
 void MixedFEFPCABase::computeCumulativePercentageExplained()
 {
-	Eigen::BDCSVD<MatrixXr> svd(fpcaData_.getDatamatrix(),Eigen::ComputeThinU|Eigen::ComputeThinV);
+	#if EIGEN_VERSION_AT_LEAST(5, 0, 0)
+    Eigen::BDCSVD<MatrixXr,Eigen::ComputeThinU | Eigen::ComputeThinV> svd(fpcaData_.getDatamatrix());
+	#else
+    Eigen::BDCSVD<MatrixXr> svd(fpcaData_.getDatamatrix(),Eigen::ComputeThinU | Eigen::ComputeThinV);
+	#endif
 	MatrixXr U_ALL(fpcaData_.getDatamatrix().rows(),fpcaData_.getDatamatrix().rows());
 	for(UInt i=0;i<svd.singularValues().rows();i++)
 		U_ALL.col(i)=svd.matrixU().col(i)*svd.singularValues().diagonal()[i]*std::sqrt((svd.matrixV().col(i).transpose()*MMat_*svd.matrixV().col(i)>0.0)?svd.matrixV().col(i).transpose()*MMat_*svd.matrixV().col(i):2.2204e-016*100);
