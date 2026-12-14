@@ -4,8 +4,11 @@
 FPCAObject::FPCAObject(const MatrixXr& datamatrix_)
 {
 	//Initialize loadings vector
-	Eigen::JacobiSVD<MatrixXr> svd(datamatrix_, Eigen::ComputeThinU | Eigen::ComputeThinV);
-
+	#if EIGEN_VERSION_AT_LEAST(5, 0, 0)
+    Eigen::JacobiSVD<MatrixXr,Eigen::ComputeThinU | Eigen::ComputeThinV> svd(datamatrix_);
+	#else
+    Eigen::JacobiSVD<MatrixXr> svd(datamatrix_, Eigen::ComputeThinU | Eigen::ComputeThinV);
+	#endif
 	loadings_=svd.matrixV().col(0);
 	scores_=svd.matrixU().col(0); // (U * S)[:,1] / ||(U * S)[:,1]|| where X = USV^T
 }
