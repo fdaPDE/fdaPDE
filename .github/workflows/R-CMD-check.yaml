@@ -33,6 +33,7 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      RGL_USE_NULL: "TRUE"
 
     steps:
       - uses: actions/checkout@v6
@@ -43,6 +44,22 @@ jobs:
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: true
+
+      - name: Install graphical support on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libglu1-mesa-dev xvfb
+          Xvfb :99 -screen 0 1280x1024x24 > /tmp/xvfb.log 2>&1 &
+          echo "DISPLAY=:99.0" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: Install graphical support on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install --cask xquartz
+        shell: bash
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
