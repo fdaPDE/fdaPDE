@@ -1,6 +1,6 @@
 Package: fdaPDE
-Version: 1.1-25
-Date: 2026-09-29
+Version: 1.1-26
+Date: 2026-12-14
 Title: Physics-Informed Spatial and Functional Data Analysis
 Authors@R: c(person("Eleonora", "Arnone", role = c("aut", "cre"),
 		     email = "eleonora.arnone@polimi.it"),
