@@ -36,9 +36,10 @@ RegressionData::RegressionData(SEXP Rlocations, SEXP RbaryLocations, SEXP Robser
 	search_ =  INTEGER(Rsearch)[0];
 
 	UInt length_indexes = Rf_length(RBCIndices);
-	bc_indices_.assign(INTEGER(RBCIndices), INTEGER(RBCIndices) +  length_indexes);
-	bc_values_.assign(REAL(RBCValues),REAL(RBCValues) + Rf_length(RBCIndices));
-
+	if(length_indexes > 0){
+		bc_indices_.assign(INTEGER(RBCIndices), INTEGER(RBCIndices) +  length_indexes);
+		bc_values_.assign(REAL(RBCValues),REAL(RBCValues) + length_indexes);
+	}
 	arealDataAvg_ = INTEGER(RarealDataAvg)[0];
 }
 
@@ -63,8 +64,10 @@ RegressionData::RegressionData(SEXP Rlocations, SEXP RbaryLocations, SEXP Rtime_
     threshold_ =  REAL(Rthreshold)[0];
 
 	UInt length_indexes = Rf_length(RBCIndices);
-	bc_indices_.assign(INTEGER(RBCIndices), INTEGER(RBCIndices) +  length_indexes);
-	bc_values_.assign(REAL(RBCValues),REAL(RBCValues) + Rf_length(RBCIndices));
+	if(length_indexes > 0){
+		bc_indices_.assign(INTEGER(RBCIndices), INTEGER(RBCIndices) +  length_indexes);
+		bc_values_.assign(REAL(RBCValues),REAL(RBCValues) + length_indexes);
+	}
 
 	arealDataAvg_ = INTEGER(RarealDataAvg)[0];
 
@@ -137,8 +140,6 @@ void RegressionData::setObservations(SEXP Robservations)
 		}
 	}
 
-	//std::cout<<"Observations #"<<observations_.size()<<std::endl<<observations_<<std::endl;
-	//for(auto i=0;i<observations_indices_.size();++i)	std::cout<<observations_indices_[i]<<std::endl;
 }
 
 void RegressionData::setObservationsTime(SEXP Robservations)
@@ -163,8 +164,7 @@ void RegressionData::setObservationsTime(SEXP Robservations)
 			observations_na_.push_back(i);
 		}
 	}
-	//std::cout<<"Observations #"<<observations_.size()<<std::endl<<observations_<<std::endl;
-	//for(auto i=0;i<observations_indices_.size();++i)	std::cout<<observations_indices_[i]<<std::endl;
+	
 }
 
 void RegressionData::setCovariates(SEXP Rcovariates)
